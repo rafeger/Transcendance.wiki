@@ -42,7 +42,7 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   const { io } = require("socket.io-client");
   const socket = io("http://localhost:3000", {
     extraHeaders: {
-      Cookie: "jwt=COLLEZ_ICI_LA_VALEUR_DU_TOKEN_JWT"
+      Cookie: "access_token=COLLEZ_ICI_LA_VALEUR_DU_TOKEN_JWT"
     }
   });
   socket.on("connect", () => {
@@ -64,7 +64,7 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   const { io } = require("socket.io-client");
   const socket = io("http://localhost:3000", {
     extraHeaders: {
-      Cookie: "jwt=COLLEZ_ICI_LA_VALEUR_DU_TOKEN_JWT"
+      Cookie: "access_token=COLLEZ_ICI_LA_VALEUR_DU_TOKEN_JWT"
     }
   });
   socket.on("connect", () => {
@@ -87,7 +87,35 @@ Results should look like this:
 It must be only 1 user and the number of sockets should correspond with the number of open terminals.
 
 
+To tests payload:
 
+docker compose -f dev/compose.yml -p transcendance_dev exec backend \
+  sh -c 'NODE_PATH=/tmp/node_modules node -e '\''
+  const { io } = require("socket.io-client");
+  const socket = io("http://localhost:3000", {
+    extraHeaders: {
+      Cookie: "access_token=YOUR_TOKEN"
+    }
+  });
 
+  socket.on("exception", (err) => console.log("Blocked as expected:", JSON.stringify(err)));
+  socket.on("chatMessage", (msg) => console.log("Valid message broadcast:", msg));
+
+  socket.on("connect", () => {
+    // 1. Test empty string (should fail @IsNotEmpty)
+    socket.emit("chatMessage", { content: "" });
+
+    // 2. Test wrong type (should fail @IsString)
+    socket.emit("chatMessage", { content: 12345 });
+
+    // 3. Test extra/spoofed field (should fail forbidNonWhitelisted)
+    socket.emit("chatMessage", { content: "Spoof attempt", from: 999 });
+
+    // 4. Test valid payload (should succeed)
+    setTimeout(() => {
+      socket.emit("chatMessage", { content: "Valid message!" });
+    }, 500);
+  });
+  '\'''
 
 
