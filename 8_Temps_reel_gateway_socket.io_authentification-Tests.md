@@ -15,7 +15,9 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
 ```
 
 Results sould be :
+```
 201 {"id":1,"email":"test@exemple.com","userName":"testuser","createdAt":"2026-11-10T15:05:29.323Z"}
+```
 
 To login + get cookie JWT:
 ```
@@ -35,9 +37,11 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
 ```
 
 Results should be:
+```
 Status: 200
 Cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImlhdCI6MTc5NDMyMzgxOCwiZXhwIjoxNzk0MzI3NDE4fQ.D_EdVrJhv8v-CQbb5DdS7Iepv9ClFC4jzevp90W5TIo; Max-Age=3600; Path=/; Expires=Tue, 10 Nov 2026 16:16:58 GMT; HttpOnly; Secure; SameSite=Lax
 Body: {"message":"Logged in"}
+```
 
 To test the cookie (+ temporarly install socket.io-client in /tmp so we can check the front):
 ```
@@ -58,9 +62,11 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   '\'''
 ```
 
- Result should be:
+Result should be:
+```
 added 9 packages in 623ms
 Connecté ! Socket ID: n3nPYM3ouvAZW8gTAAAA
+```
 
 To test multiples connections from 1 user:
 
@@ -85,13 +91,17 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   '\'''
 ```
 Results should be:
+```
 Client 2 Connecté ! Socket ID: qVhrufKFvX3OdrHfAAAB
+```
 
 To verify logs from backend:
 docker compose -f dev/compose.yml -p transcendance_dev logs -f backend
 
 Results should look like this:
+```
 [backend] | {"level":"log","pid":180,"timestamp":1794325494477,"message":"Connected : user=1 socket=o_z-f31rxHZSJGFiAAAD \n                (3 socket(s))","context":"EventsGateway"}
+```
 It must be only 1 user and the number of sockets should correspond with the number of open terminals.
 
 
