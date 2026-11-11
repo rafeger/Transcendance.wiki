@@ -13,11 +13,12 @@ REQUEST->RESPONSE->CLOSE CONNECTION->REPEAT
 
 ### Avantages of the ecosystem NestJS in a Gateway
 
-A Gateway is a *Provider* NestJS. Meaning it integrates naturally the rest of the backend:
+A Gateway is a **Provider** NestJS. Meaning it integrates naturally the rest of the backend:
 
 - Injects dependancies: JwtService, SocketRegistryService or other services like the database(PrismaService) directly into the constructor.
 
-- Reusable security check: We can apply *Guards*(JwtAuthGuard), *Pipes*(ValidationPipe), *Filters*(WsExceptionFilter) exactly like in the REST routes. 
+- Reusable security check: We can apply **Guards**(JwtAuthGuard), **Pipes**(ValidationPipe), **Filters**(WsExceptionFilter) exactly like in the REST routes.
+
 ### How a WebSocket works ?
 
 #### 1. Manages the life cycle of a connection
