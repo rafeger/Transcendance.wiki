@@ -1,5 +1,17 @@
 Welcome to the Transcendance wiki!
 
+Before starting testing make sure you have this variables in your .env:
+
+VITE_API_URL=http://localhost:3000
+JWT_SECRET=generate_with__openssl_rand_-base64_32
+
+Do in your terminal to generate the needed seed to hash:
+
+openssl rand -base64 32
+
+Add the result to your .env.
+
+
 ### To create user:
 ```
 docker compose -f dev/compose.yml -p transcendance_dev exec backend \
