@@ -1,5 +1,3 @@
-Welcome to the Transcendance wiki!
-
 Before starting testing make sure you have this variables in your .env:
 
 VITE_API_URL=http://localhost:3000
@@ -150,3 +148,10 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   '\'''
 ```
 
+### EXTRA TEST IN THE BROWSER
+
+I put some code temporarly in the front, in order to test in the browser too.
+
+Go to the Register page on the website, and open the Console(F12) in order the see the validation codes (200, 101) or error codes (400,401,403) on the Network tab.
+
+You can now register and the page login will open. Check for the jwt token in the tab Cookie, and for the log WS connected  user=... in the log in the Console.
