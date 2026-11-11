@@ -1,5 +1,5 @@
 
-In this issue, I create a WebSocketGateway with Socket.io and check the authentification of a user, via the token JWT, previously generated. I also register the user, in order to allow a same user to open multiple windows. I also put in place a system a validation for every payload received. Lastly, I created logs to indicate Connection/Disconnection, accessible through the make logs-dev for the backend part, and in the Console log of the browser for the frontend part.
+In this issue, I create a WebSocketGateway with Socket.io and check the authentification of a user, via the token JWT, previously generated. I also register the user, in order to allow a same user to open multiple windows. A validation system is put in place for every payload received. Lastly, I created logs to indicate Connection/Disconnection, accessible through the make logs-dev for the backend part, and in the Console log of the browser for the frontend part.
 
 ### What is a Gateway and why do we need it ?
 
