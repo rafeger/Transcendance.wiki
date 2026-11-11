@@ -1,6 +1,7 @@
 Welcome to the Transcendance wiki!
 
 To create user:
+```
 docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   node -e 'fetch("http://localhost:3000/api/auth/register", {
     method: "POST",
@@ -11,11 +12,13 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
       password: "Password123!"
     })
   }).then(async r => console.log(r.status, await r.text()))'
+```
 
 Results sould be :
 201 {"id":1,"email":"test@exemple.com","userName":"testuser","createdAt":"2026-11-10T15:05:29.323Z"}
 
 To login + get cookie JWT:
+```
 docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   node -e 'fetch("http://localhost:3000/api/auth/login", {
     method: "POST",
@@ -29,6 +32,7 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
     console.log("Cookie:", r.headers.get("set-cookie"));
     console.log("Body:", await r.text());
   })'
+```
 
 Results should be:
 Status: 200
@@ -36,7 +40,7 @@ Cookie: access_token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjEsImlhdCI6MT
 Body: {"message":"Logged in"}
 
 To test the cookie (+ temporarly install socket.io-client in /tmp so we can check the front):
-
+```
 docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   sh -c 'npm install --prefix /tmp socket.io-client --no-save && NODE_PATH=/tmp/node_modules node -e '\''
   const { io } = require("socket.io-client");
@@ -52,13 +56,17 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   socket.on("chatMessage", (msg) => console.log("Message reçu:", msg));
   socket.on("disconnect", (reason) => console.log("Déconnecté:", reason));
   '\'''
+```
 
  Result should be:
 added 9 packages in 623ms
 Connecté ! Socket ID: n3nPYM3ouvAZW8gTAAAA
 
 To test multiples connections from 1 user:
+
 Open another terminal:
+
+```
 docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   sh -c 'NODE_PATH=/tmp/node_modules node -e '\''
   const { io } = require("socket.io-client");
@@ -75,7 +83,7 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   socket.on("disconnect", (reason) => console.log("Déconnecté:", reason));
   socket.on("exception", (err) => console.log("⚠️ Erreur ValidationPipe:", err));
   '\'''
-
+```
 Results should be:
 Client 2 Connecté ! Socket ID: qVhrufKFvX3OdrHfAAAB
 
@@ -89,6 +97,7 @@ It must be only 1 user and the number of sockets should correspond with the numb
 
 To tests payload:
 
+```
 docker compose -f dev/compose.yml -p transcendance_dev exec backend \
   sh -c 'NODE_PATH=/tmp/node_modules node -e '\''
   const { io } = require("socket.io-client");
@@ -117,5 +126,5 @@ docker compose -f dev/compose.yml -p transcendance_dev exec backend \
     }, 500);
   });
   '\'''
-
+```
 
