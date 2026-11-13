@@ -39,6 +39,7 @@ B = "docker compose -f dev/compose.yml -p transcendance_dev exec backend"
 #sans cookie
 $B wget -S -qO- http://localhost:3000/api/auth/me
               => attendu : 401, le guard bloque 
+
 #avec le cookie (coller le jeton à la place de COLLE_ICI)
 $B wget -S -qO- --header='Cookie: access_token=COLLE_ICI' http://localhost:3000/api/auth/me
                => attendu :  200 et l'utilisateur. 
