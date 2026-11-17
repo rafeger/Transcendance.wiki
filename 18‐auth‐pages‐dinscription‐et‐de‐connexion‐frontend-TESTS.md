@@ -1,6 +1,7 @@
 ### Test front
 
 Open website at http://localhost:5173
+
 Try to acces the Lobby/Profile/Friends pages unregistered.
 
 => it should block the display of respectiv page and display the register form.
