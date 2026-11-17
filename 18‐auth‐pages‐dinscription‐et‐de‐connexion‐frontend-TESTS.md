@@ -6,7 +6,7 @@ Try to acces the Lobby/Profile/Friends pages unregistered.
 
 => it should block the display of respectiv page and display the register form.
 
-Once registered, the acces is unlocked. 
+Once registered, the access is unlocked. 
 
 Try to register:
 - test all the entries : username, email, password :
