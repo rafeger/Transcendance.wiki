@@ -1,4 +1,5 @@
-This issue put in place react-hook-form and zod validation at the registration point, with the same restrictions that weput in the backend(auth/auth.dto.ts).
+This issue put in place react-hook-form and zod validation at the registration point, with the same restrictions that we put in the backend(auth/auth.dto.ts).
+
 It also protects the routes to: lobby, profile, friends and room. 
 
 ### What is react-hook-form?
