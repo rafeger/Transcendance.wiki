@@ -55,4 +55,7 @@ export type RegisterFormData = z.infer<typeof registerSchema>;
 ```
 
 Resources:
+
+https://react-hook-form.com/
+
 https://zod.dev
