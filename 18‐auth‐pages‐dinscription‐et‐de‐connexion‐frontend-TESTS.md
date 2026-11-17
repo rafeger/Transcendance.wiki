@@ -1,4 +1,4 @@
-### Test front
+### Test from Browser
 
 Open website at http://localhost:5173
 
