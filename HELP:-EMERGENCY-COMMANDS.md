@@ -10,3 +10,24 @@ make: *** [Makefile:25: dev] Error 1
 Do this:
 
 systemctl --user start podman.socket
+
+###UPDATE SCHEMA PRISMA
+
+1. modifier et appliquer
+- modifier backend/prisma/schema.prisma
+- **make dev** pour lancer les conteneurs;
+- **make dev-prisma name=nom_explicite_de_la_migration**;
+=> un nouveau repertoire est cree dans backend/prisma/migrations/
+
+2. verifier que la migration est effective:
+- **docker compose -f dev/compose.yml -p transcendance_dev exec backend npx prisma migrate status
+
+3. commiter:
+- le fichier schema.prisma
+- la migration
+
+!!!!!!precautions:
+- annoncer sur discord toute modification du  schema = eviter que deux personnes modifient en meme temps
+- partir d'un MAIN A JOUR avant de lancer make dev-prisma
+- ne pas modifier ni supprimer une migration du MAIN
+- migration.sql = table des migrations, verifier qu'il n'y a pas de pertes de donnees
