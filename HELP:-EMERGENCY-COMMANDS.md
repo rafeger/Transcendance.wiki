@@ -31,3 +31,9 @@ systemctl --user start podman.socket
 - partir d'un MAIN A JOUR avant de lancer make dev-prisma
 - ne pas modifier ni supprimer une migration du MAIN
 - migration.sql = table des migrations, verifier qu'il n'y a pas de pertes de donnees
+
+
+### Acceder à Postgres
+```
+docker compose -f dev/compose.yml -p transcendance_dev exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
+```
