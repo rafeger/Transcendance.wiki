@@ -11,7 +11,7 @@ Do this:
 
 systemctl --user start podman.socket
 
-###UPDATE SCHEMA PRISMA
+### UPDATE SCHEMA PRISMA
 
 1. modifier et appliquer
 - modifier backend/prisma/schema.prisma
