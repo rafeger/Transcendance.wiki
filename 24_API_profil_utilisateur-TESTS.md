@@ -83,3 +83,5 @@ http://localhost:5173/api/users?search=%25
 
 
 ### in VS Code
+
+in test/users.http, click sur Send Request directly in Vs Code to test each request.
