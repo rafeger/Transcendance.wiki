@@ -37,3 +37,5 @@ systemctl --user start podman.socket
 ```
 docker compose -f dev/compose.yml -p transcendance_dev exec db sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"'
 ```
+\l : liste databases 
+\d : liste tables
