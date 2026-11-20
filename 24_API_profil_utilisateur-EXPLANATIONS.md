@@ -4,3 +4,69 @@ Those informations should be vetted and only a logged user should be able to mod
 
 Email and Pasword should never be displayed on a public profile or be accessible through /api/users/<username>.
 
+The frontend fetch datas from the backend(username, picture) and set the Profile with it.
+
+The Profile infos should be modifiable, and those changes should be persistent.
+
+#### Structure
+
+To manage this API, I created a module Users in the backend. I start works with requests so it has a file users.controller.ts:
+
+```
+import {
+  Body,
+  Controller,
+  Get,
+  Req,
+  Patch,
+  UseGuards,
+  Query,
+  Param
+} from '@nestjs/common';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard.js';
+import { 
+    UpdateProfileDto,
+    SearchUserQueryDto,
+    PublicUserDto,
+    PrivateUserDto,
+    PaginateUsersDto
+} from './users.dto.js';
+import { UsersService } from './users.service.js';
+
+@Controller('users')
+@UseGuards(JwtAuthGuard)
+export class UsersController {
+    constructor(private readonly usersService: UsersService) {}
+
+    @Get('me')
+    async getMe(@Req() req: any): Promise<PrivateUserDto> {
+        const userId = req.user.sub;
+        return this.usersService.getMe(userId);
+    }
+
+    @Patch('me')
+    async updateMe(
+        @Req() req: any,
+        @Body() dto: UpdateProfileDto,
+    ): Promise<PrivateUserDto> {
+         const userId = req.user.sub;
+        return this.usersService.updateMe(userId, dto);
+    }
+
+    @Get()
+    async searchUsers(@Query() query: SearchUserQueryDto): Promise<PaginateUsersDto> {
+        return this.usersService.searchUsers(query);
+    }
+
+    @Get(':username')
+    async getPublicProfile(@Param('username') userName: string): Promise<PublicUserDto> {
+        return this.usersService.getPublicProfile(userName);
+    }
+
+}
+```
+
+We use Get to access users datas, and Patch to replace datas. The methods call the functions in users.service.ts.
+
+I also have a users.dto.ts to list the restrain and set the formatfor the different fields sent back to the client. I created the classes UpdateProfileDto, SearchUserQueryDto, PublicUserDto, PrivateUserDto, PaginateUsersDto. I use thoses classes in users.service.ts.
+
