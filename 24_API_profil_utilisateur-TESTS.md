@@ -1,5 +1,7 @@
 ### In the Browser
 
+#### Test Backend
+
 Paste directly in the browser:
 
 http://localhost:5173/api/users/bob
@@ -80,7 +82,17 @@ http://localhost:5173/api/users?search=%25
 
 => must display empty array as well, '%' is a jocker for PostgresSQL that display the entirety of the database
 
+#### Test Frontend
 
+Register -> Login -> Profile
+
+Profile should have the username filled with the correct name.
+
+Avatar filled with first letter, if no picture
+
+Check errors on fields
+
+Modifications should be persistent (stays on if you change page)
 
 ### in VS Code
 
