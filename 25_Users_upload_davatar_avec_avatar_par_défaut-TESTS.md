@@ -53,5 +53,8 @@ Prod (make, puis https://localhost:8443)
 11. Refais les étapes 1 à 3. Ça vérifie que l'utilisateur node peut écrire dans le volume, et que default.svg est bien copié dans l'image.
 
 12. Envoie un fichier de 1,5 Mo avec le compte créé à l'étape 11. Le -k accepte le certificat auto-signé :
-bash P=https://localhost:8443/api TOKEN_PROD=$(curl -sik $P/auth/login -H 'Content-Type: application/json' -d '{"email":"ton@mail.fr","password":"TonMotDePasse1"}' | sed -n 's/^set-cookie: access_token=\([^;]*\).*/\1/Ip') { cat "$IMG"; head -c 1500000 /dev/urandom; } > /tmp/mid.png && curl -sk -w ' [%{http_code}]\n' -X POST $P/users/me/avatar -H "Cookie: access_token=$TOKEN_PROD" -F "avatar=@/tmp/mid.png" 
+```
+bash P=https://localhost:8443/api TOKEN_PROD=$(curl -sik $P/auth/login -H 'Content-Type: application/json' -d 
+'{"email":"ton@mail.fr","password":"TonMotDePasse1"}' | sed -n 's/^set-cookie: access_token=\([^;]*\).*/\1/Ip') { cat "$IMG"; head -c 1500000 /dev/urandom; } > /tmp/mid.png && curl -sk -w ' [%{http_code}]\n' -X POST $P/users/me/avatar -H "Cookie: access_token=$TOKEN_PROD" -F "avatar=@/tmp/mid.png"
+``` 
 La réponse doit être 201, ce qui prouve que Nginx laisse passer plus de 1 Mo.
