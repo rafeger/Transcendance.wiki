@@ -1,10 +1,10 @@
-This issue creates the user API. It's an interface between different systems, here it dialogues with the database through Prisma, to get informations about the users.
+This issue creates the user API. It's an interface between different systems, here it interacts with the database through Prisma, to get information about the users.
 
-Those informations should be vetted and only a logged user should be able to modify his own informations. 
+Those information should be validated and only an authenticated user should be able to modify their own information. 
 
 Email and Pasword should never be displayed on a public profile or be accessible through /api/users/<username>.
 
-The frontend fetch datas from the backend(username, picture) and set the Profile with it.
+The frontend fetches data from the backend(username, picture) and set the Profile with it.
 
 The Profile infos should be modifiable, and those changes should be persistent.
 
@@ -68,5 +68,5 @@ export class UsersController {
 
 We use Get to access users datas, and Patch to replace datas. The methods call the functions in users.service.ts.
 
-I also have a users.dto.ts to list the restrain and set the formatfor the different fields sent back to the client. I created the classes UpdateProfileDto, SearchUserQueryDto, PublicUserDto, PrivateUserDto, PaginateUsersDto. I use thoses classes in users.service.ts.
+I also have a users.dto.ts to list the restrain and set the format for the different fields sent back to the client. I created the classes UpdateProfileDto, SearchUserQueryDto, PublicUserDto, PrivateUserDto, PaginateUsersDto. I use thoses classes in users.service.ts.
 
