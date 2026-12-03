@@ -40,3 +40,11 @@ docker compose -f dev/compose.yml -p transcendance_dev exec db sh -c 'psql -U "$
 \l : liste databases
 
 \d : liste tables
+
+
+### Commande pour tester si la PR est mergeable 
+
+=> git merge-tree --write-tree --name-only origin/main <branche>
+
+Doit renvoyer un hash:
+49f0e088d399adbf3a949234cbb4fce75907d7a2
