@@ -48,3 +48,5 @@ docker compose -f dev/compose.yml -p transcendance_dev exec db sh -c 'psql -U "$
 
 Doit renvoyer un hash:
 49f0e088d399adbf3a949234cbb4fce75907d7a2
+
+sinon message d'erreur.
