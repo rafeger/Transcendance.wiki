@@ -6,15 +6,18 @@
 ## Comment tester
 
 **1. les en-tetes de sécurité sont présents:**
+
 #curl -k -I https://localhost:8443/api/health
 
 Attendu : X-Frame-Options, Strict-Transport-Security, X-Content-Type-Options
           ET pas de ligne "X-Powered-By"
 
+
 #curl -k -I https://localhost:8443/
 Attendu : une ligne "Content-Security-Policy: ..."  et  "Server: nginx" SANS numéro de version
 
 **2. le login est bien limité**
+
 #for i in $(seq 1 7); do curl -k -s -o /dev/null -w "%{http_code} " \
   -X POST https://localhost:8443/api/auth/login \
   -H "Content-Type: application/json" \
