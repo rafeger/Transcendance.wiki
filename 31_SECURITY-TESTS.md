@@ -6,19 +6,20 @@
 ## Comment tester
 
 **1. les en-tetes de sécurité sont présents:**
-curl -k -I https://localhost:8443/api/health
-# Attendu : X-Frame-Options, Strict-Transport-Security, X-Content-Type-Options
-#           ET pas de ligne "X-Powered-By"
+#curl -k -I https://localhost:8443/api/health
 
-curl -k -I https://localhost:8443/
-# Attendu : une ligne "Content-Security-Policy: ..."  et  "Server: nginx" SANS numéro de version
+Attendu : X-Frame-Options, Strict-Transport-Security, X-Content-Type-Options
+          ET pas de ligne "X-Powered-By"
+
+#curl -k -I https://localhost:8443/
+Attendu : une ligne "Content-Security-Policy: ..."  et  "Server: nginx" SANS numéro de version
 
 **2. le login est bien limité**
-for i in $(seq 1 7); do curl -k -s -o /dev/null -w "%{http_code} " \
+#for i in $(seq 1 7); do curl -k -s -o /dev/null -w "%{http_code} " \
   -X POST https://localhost:8443/api/auth/login \
   -H "Content-Type: application/json" \
   --data '{"email":"x@y.fr","password":"Whatever1"}'; done; echo
-# Attendu : 401 401 401 401 401 429 429  → bloqué dès la 6e tentative
+Attendu : 401 401 401 401 401 429 429  → bloqué dès la 6e tentative
 
 **3. check navigateur : la CSP ne casse rien**
 Ouvrir https://localhost:8443, se connecter, jouer une partie. Dans la console (F12) : aucune erreur Content-Security-Policy: … a bloqué …, et l'app fonctionne normalement (avatars affichés, partie jouable).
